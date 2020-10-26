@@ -74,6 +74,8 @@ First of all pin 1 is defined as input, then interrupt function "push" is attach
 In the loop() function, byte 0 is send every 10 seconds as hear-beat to computer. 
 In push() interrupt function  byte 1 is sent whenever called, i.e. when magnetic reed-switch closes indicating a round. 
 
+The program is available in Git rep https://github.com/healthGamez/firstBikeGame/blob/main/Arduino%20sketch/bikepulse/bikepulse.ino 
+
 Before downloading to card, we need to know which (virtual) serial port it is connected to, to find out this we can look in the device manager (here it is com4). 
 
 ![device manager](https://user-images.githubusercontent.com/2247737/97201871-99b48580-17bb-11eb-9c7b-826190e13e6c.jpg)
