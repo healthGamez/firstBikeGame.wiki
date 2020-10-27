@@ -85,3 +85,37 @@ Finally, the Arduino IDE serial Monitor (under Tools) can be used, after downloa
 ![serial monitor](https://user-images.githubusercontent.com/2247737/97202409-3c6d0400-17bc-11eb-8724-90b359bfddee.jpg)
 
 ## Unity Kart Microgame 
+In Unity we'll use the Kart Microgame tutorial https://learn.unity.com/project/karting-template 
+The tutorial can be accessed on installation on Unity, opened it from the Learn tab in the Unity Hub, or downloaded it from asset store https://assetstore.unity.com/packages/templates/karting-microgame-150956?_ga=2.135035826.2135848062.1603719132-633370040.1603101312 
+
+Out of the box we have a pretty little Kart game that can be played from key-board. 
+
+![kart game](https://user-images.githubusercontent.com/2247737/97204896-59570680-17bf-11eb-98b0-2bdffdbf99e8.jpg)
+
+However, we want the speed, or more precisely the acceleration, to be controlled from the bike pedaling rather than from the keyboard. 
+To do this we need to edit the [ArcadeKart.cs](https://github.com/healthGamez/firstBikeGame/blob/main/Unity/firstBikeGame/Assets/Karting/Scripts/KartSystems/ArcadeKart.cs) script (that is found in directory /Assets/Karting/Scripts/KartSystems/)
+
+First this we do is adding support for IO system by adding at top
+```C#
+using System.IO.Ports;
+```
+
+Then we add a serial port object, as given above our serial port is COM4 and baudrate is 9600, so we'll add among the class objects 
+```C#
+public class ArcadeKart : MonoBehaviour
+{
+   ...
+   SerialPort sp = new SerialPort("COM4", 9600);
+```
+Then next think we need to open the port in the _Awake()_ funiction, by adding
+ ```C#
+   void Awake()
+   {
+       ...
+       sp.Open();
+       sp.ReadTimeout = 1;
+   }
+```
+
+
+
