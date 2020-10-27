@@ -88,11 +88,8 @@ Finally, the Arduino IDE serial Monitor (under Tools) can be used, after downloa
 In Unity we'll use the Kart Microgame tutorial https://learn.unity.com/project/karting-template 
 The tutorial can be accessed on installation on Unity, opened it from the Learn tab in the Unity Hub, or downloaded it from asset store https://assetstore.unity.com/packages/templates/karting-microgame-150956?_ga=2.135035826.2135848062.1603719132-633370040.1603101312 
 
-Out of the box we have a pretty little Kart game that can be played from key-board. 
+Out of the box we have a pretty little Kart game that can be played from key-board, however, we want the speed, or more precisely the acceleration, to be controlled from the bike pedaling rather than from the keyboard. 
 
-![kart game](https://user-images.githubusercontent.com/2247737/97204896-59570680-17bf-11eb-98b0-2bdffdbf99e8.jpg)
-
-However, we want the speed, or more precisely the acceleration, to be controlled from the bike pedaling rather than from the keyboard. 
 To do this we need to edit the [ArcadeKart.cs](https://github.com/healthGamez/firstBikeGame/blob/main/Unity/firstBikeGame/Assets/Karting/Scripts/KartSystems/ArcadeKart.cs) script (that is found in directory /Assets/Karting/Scripts/KartSystems/)
 
 First this we do is adding support for IO system by adding at top
@@ -116,6 +113,43 @@ Then next think we need to open the port in the _Awake()_ funiction, by adding
        sp.ReadTimeout = 1;
    }
 ```
+Finally we want to use the serial input as replacement for keyboard for accelaration, first of all. _FixedUpdate()_ we disable the keyboard input and set accelartion to 0. 
+ ```C#
+   void FixedUpdate()
+   {
+   ...
+   // gather inputs
+   float accel = Input.y;
+   float turn = Input.x;
 
+   accel = 0; //Disable keyboard acceleration by setting accelaration to 0
+   ...
+ ```
+After that we try to read acceleration from bike by the following try-catch 
+ ```C#
+  ...
+  if (sp.IsOpen)
+            {
+                try
+                {
+                    accel = sp.ReadByte() * 20;
+                    Debug.Log("Acceleration:"+accel);
+                }
+                catch (System.Exception)
+                {
+                }
+            }
+ ```
+As we send byte 1, whenever there is a round on the pedals, the accelation well get value 20 when there is a rotation and value 0 otherwise.
+For debugging we also add a debug message to console. 
 
+Save, go back to Unity and hit play.
 
+That's it, we're ready to pedal! 
+![Go!](https://user-images.githubusercontent.com/2247737/97282684-a383ca80-1847-11eb-827a-2a544b2e8331.jpg)
+
+All code can be found in the repository: https://github.com/healthGamez/firstBikeGame/
+The modifyed code for ArcadeKart.cs can be found ate: https://github.com/healthGamez/firstBikeGame/blob/main/Unity/firstBikeGame/Assets/Karting/Scripts/KartSystems/ArcadeKart.cs
+
+#Credits 
+Special thanks to Kenneth R. Andersen at INSCOPE STUDIOS who thaught me how to setup Audurino and Connect serial output to Unity in this youtube video: https://youtu.be/of_oLAvWfSI
