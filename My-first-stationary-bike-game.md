@@ -1,4 +1,4 @@
-In this first Game I'll demonstrate how to connect a stationary mini-bike to computer use an Arduino-compatible micro-processor card, and to modify the Unity Kart microgame to use the mini-bike rotation speed as input. 
+In this first Game I'll demonstrate how to connect a stationary mini-bike to computer using an Arduino-compatible micro-processor card, and to modify the Unity Kart microgame tutorial to use the mini-bike rotation speed as input. 
 
 # Background 
 In general, and specifically now during these Covid19 times, getting ourself and our kids to exercise can be challenging. Many of us are stuck indoor, in front of the computers. Thus the aim of this project I've started, with the help of Hashem, is to let us exercise, in from of the the computers, with the help of the computers. 
