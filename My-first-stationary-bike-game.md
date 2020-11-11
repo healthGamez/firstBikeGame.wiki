@@ -17,13 +17,13 @@ In addition a soldering staion and solder is needed.
 
 The Min-bike used, [Mini Bike Exerciser](https://marbo-sport.co.il/Mini-Bike-Exerciser?search=Mini%20Bike%20Exerciser), was bought at https://marbo-sport.co.il/. Same or similar bikes can also be found at Amazon, https://www.amazon.com/s?k=Mini+Exercise+Bike&ref=nb_sb_noss_2 
 
-The bike comes with a built in speed/distance/calorie meter, that uses magnetic reed-switch to meter and count distance and rpm. 
+The bike comes with a built in speed/distance/calorie meter, that uses a magnetic reed-switch to meter and count distance and rpm. 
 
 
 ## Arduino-compatible micro-processor card, Seeeduino XIAO
 ![](https://user-images.githubusercontent.com/2247737/97189832-b2b63a00-17ad-11eb-920e-a2c5735b85bd.jpg)
 
-To connect to min-bike to computer I used a [ Seeeduino XIAO](https://www.seeedstudio.com/Seeeduino-XIAO-Arduino-Microcontroller-SAMD21-Cortex-M0+-p-4426.html) microprocessor card. I chose it due to its' small footprint and low price. I bought mine at https://www.4project.co.il/product/seeeduino-xiao
+To connect the mini-bike to computer I used a [ Seeeduino XIAO](https://www.seeedstudio.com/Seeeduino-XIAO-Arduino-Microcontroller-SAMD21-Cortex-M0+-p-4426.html) microprocessor card. I chose it due to its' small footprint and low price. I bought mine at https://www.4project.co.il/product/seeeduino-xiao
 
 
 ## Connecting it together
