@@ -37,7 +37,7 @@ Finally I put the speed-meter back in place and secured the micro-processor card
 
 # Software 
 The software's used are
-1. [Arduino IDE] (https://www.arduino.cc/en/main/software)
+1. [Arduino IDE](https://www.arduino.cc/en/main/software)
 2. [Visual Studio](https://visualstudio.microsoft.com/downloads/)
 3. [Unity](https://unity3d.com/get-unity/download)
 
