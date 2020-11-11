@@ -43,7 +43,7 @@ The software's used are
 
 ## Arduino IDE, Programming the microprocessor card 
 
-After installing the Arduino IDE, in order to program the Seeeduino XIAO it is necessary to to _File->Prefefernces->Additional Board Managers URLs:_ the url https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
+After installing the Arduino IDE, in order to program the Seeeduino XIAO it is necessary to set _File->Prefefernces->Additional Board Managers URLs:_ to the url https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
 
 After that in tools select board _Seeeduino XIAO_
 
