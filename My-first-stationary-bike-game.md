@@ -27,7 +27,7 @@ To connect the mini-bike to computer I used a [ Seeeduino XIAO](https://www.seee
 
 
 ## Connecting it together
-As given above the bike comes with a built in speed/distance/calorie meter, that uses magnetic reed-switch to meter and count distance and rpm. The first think in order to connect the bike to computer was to cut the wires between speed-meter card and and the magnetic reed switch, after that I reconnected the speed-meter-card, with added wires to connect to io-card. Positive wire was connected to input pin 1, and negative wire to GND pin of Seeeduino XIAO.
+As given above the bike comes with a built in speed/distance/calorie meter, that uses magnetic reed-switch to meter and count distance and rpm. The first thing in order to connect the bike to computer was to cut the wires between speed-meter card and and the magnetic reed switch, after that I reconnected the speed-meter-card, with added wires to connect to io-card. Positive wire was connected to input pin 1, and negative wire to GND pin of Seeeduino XIAO.
 
 ![Bike-card](https://user-images.githubusercontent.com/2247737/97191819-eeea9a00-17af-11eb-8390-a8c9ed50baad.jpg)  # ![IOCard](https://user-images.githubusercontent.com/2247737/97192503-a1baf800-17b0-11eb-8985-c0ec49ad35b2.jpg)
 
