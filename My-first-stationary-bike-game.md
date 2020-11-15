@@ -50,29 +50,34 @@ After that in tools select board _Seeeduino XIAO_
 To get rpm input pulse to computer I wrote a small program with an interupt that is triggered each time there is a input (Falling edge) on input 1.
 
 ```
-const int button=1;
 void setup() {
-  pinMode(button,INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(button),push,FALLING);
+  //define input pin 1 as input
+  pinMode(1,INPUT_PULLUP);
+  //attatch interrupt to input 1
+  attachInterrupt(digitalPinToInterrupt(1),pulseCount,FALLING);
+  //Open serial port, set baud-rate to 9600 bps
   Serial.begin(9600);
 
 }
- 
+
 void loop() {
-    Serial.write((byte)0x00);
-    Serial.flush();
-    delay(10000);
+  //Heart beat function, send byte 0 every 10 seconds
+  Serial.write((byte)0x00);
+  Serial.flush();
+  delay(10000);
+
 }
 
-void push(){
-    //used to measure time between pulses.
-    Serial.write((byte)0x01);
-    Serial.flush();
+//Interruptfunction 
+void pulseCount(){
+  //When pulse detected send byte 1
+  Serial.write((byte)0x01);
+  Serial.flush();
 }
 ```
-First of all pin 1 is defined as input, then interrupt function "push" is attached to the input and serial port is configured to 9600 baud. 
+First of all pin 1 is defined as input, then interrupt function "pulseCount" is attached to the input and serial port is configured to 9600 baud. 
 In the loop() function, byte 0 is send every 10 seconds as hear-beat to computer. 
-In push() interrupt function  byte 1 is sent whenever called, i.e. when magnetic reed-switch closes indicating a round. 
+In pulseCount() interrupt function  byte 1 is sent whenever called, i.e. when magnetic reed-switch closes indicating a round. 
 
 The code is available in Git rep https://github.com/healthGamez/firstBikeGame/blob/main/Arduino%20sketch/bikepulse/bikepulse.ino 
 
