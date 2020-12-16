@@ -50,6 +50,9 @@ After that in tools select board _Seeeduino XIAO_
 To get rpm input pulse to computer I wrote a small program with an interupt that is triggered each time there is a input (Falling edge) on input 1.
 
 ```
+unsigned long lastDebounceTime = 0;  // the last time the output pin was toggled
+unsigned long debounceDelay = 50;    // the debounce time; increase if the output flickers
+
 void setup() {
   //define input pin 1 as input
   pinMode(1,INPUT_PULLUP);
@@ -71,8 +74,12 @@ void loop() {
 //Interruptfunction 
 void pulseCount(){
   //When pulse detected send byte 1
+ if ((millis() - lastDebounceTime) > debounceDelay) { 
   Serial.write((byte)0x01);
   Serial.flush();
+  lastDebounceTime = millis();
+ }
+}
 }
 ```
 First of all pin 1 is defined as input, then interrupt function "pulseCount" is attached to the input and serial port is configured to 9600 baud. 
