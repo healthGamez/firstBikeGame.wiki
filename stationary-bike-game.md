@@ -80,7 +80,6 @@ void pulseCount(){
   lastDebounceTime = millis();
  }
 }
-}
 ```
 First of all pin 1 is defined as input, then interrupt function "pulseCount" is attached to the input and serial port is configured to 9600 baud. 
 In the loop() function, byte 0 is send every 10 seconds as hear-beat to computer. 
