@@ -31,7 +31,7 @@ As given above the bike comes with a built in speed/distance/calorie meter, that
 
 ![Bike-card](https://user-images.githubusercontent.com/2247737/97191819-eeea9a00-17af-11eb-8390-a8c9ed50baad.jpg)  # ![IOCard](https://user-images.githubusercontent.com/2247737/97192503-a1baf800-17b0-11eb-8985-c0ec49ad35b2.jpg)
 
-Finally I put the speed-meter back in place and secured the micro-processor card in place with some tape. 
+Finally I put the speed-meter back in place and secured the micro-processor card. Initially, as in pictures I did this with with some tape, later after seeing the is kept getting lose, and wires god disconnected I improved it with hot-glue. 
 
 ![Final assembly](https://user-images.githubusercontent.com/2247737/97193152-5f45eb00-17b1-11eb-9500-30b297c50e55.jpg)
 
